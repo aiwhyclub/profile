@@ -1,0 +1,8 @@
+github-publish/
+.env
+*.mp4
+*.mov
+.DS_Store
+lunch.html
+lunch.txt
+lunch_menu.docx
