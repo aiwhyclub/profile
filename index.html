@@ -3,22 +3,388 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>이종석 | 자기소개</title>
 <style>
+  :root {
+    --bg: #17162b;
+    --text: #f7f5ff;
+    --muted: #b9b4d6;
+    --line: rgba(255, 255, 255, 0.14);
+    --tile: rgba(255, 255, 255, 0.055);
+    --ink: #17162b;
+    --mint: #8ef0d2;
+    --peach: #ffb59e;
+    --lilac: #c9b6ff;
+    --sky: #9ad7ff;
+    --lime: #d6ff6b;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     margin: 0;
     min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(900px 620px at 12% -10%, rgba(201, 182, 255, 0.3), transparent 62%),
+      radial-gradient(820px 620px at 96% 8%, rgba(142, 240, 210, 0.24), transparent 62%),
+      radial-gradient(760px 620px at 50% 110%, rgba(255, 181, 158, 0.2), transparent 62%),
+      var(--bg);
+    font-family: "Toss Sans", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: min(1200px, 100% - 2 * clamp(20px, 5vw, 72px));
+    margin-inline: auto;
+    padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 6vw, 80px);
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 22px);
+    align-items: stretch;
+  }
+
+  .hero {
+    grid-column: span 7;
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(32px, 4.5vw, 64px);
+    border-radius: 32px;
+    background: linear-gradient(140deg, #8b7cff 0%, #6ee7d8 58%, #ffc2a8 100%);
+    color: var(--ink);
+  }
+
+  .eyebrow {
+    align-self: flex-start;
+    margin: 0 0 clamp(16px, 2vw, 24px);
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(23, 22, 43, 0.12);
+    color: var(--ink);
+    font-size: clamp(14px, 1.2vw, 17px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(72px, 12vw, 176px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+
+  .lead {
+    max-width: 20ch;
+    margin: clamp(16px, 2vw, 28px) 0 0;
+    color: rgba(23, 22, 43, 0.78);
+    font-size: clamp(22px, 2.8vw, 40px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  .section {
+    grid-column: span 5;
+    grid-row: span 2;
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: var(--tile);
+  }
+
+  .bento > section:nth-of-type(2) {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  .bento > section:nth-of-type(3) {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  .section-head {
     display: flex;
     align-items: center;
+    gap: clamp(10px, 1.6vw, 18px);
+    margin-bottom: clamp(18px, 2.4vw, 28px);
+  }
+
+  .num {
+    color: var(--lime);
+    font-size: clamp(14px, 1.4vw, 18px);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: clamp(20px, 2.4vw, 28px);
+    border-radius: 22px;
+    color: var(--ink);
+  }
+
+  .card:nth-child(1) {
+    background: var(--mint);
+  }
+
+  .card:nth-child(2) {
+    background: var(--peach);
+  }
+
+  .card:nth-child(3) {
+    background: var(--lilac);
+  }
+
+  .card:nth-child(4) {
+    background: var(--sky);
+  }
+
+  .card .tag {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: rgba(23, 22, 43, 0.62);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .card h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(21px, 2.2vw, 32px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  .panel {
+    padding: clamp(24px, 3.4vw, 44px);
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--peach), var(--lilac));
+    color: var(--ink);
+  }
+
+  .panel--warm {
+    background: linear-gradient(135deg, var(--mint), var(--sky));
+  }
+
+  .panel-label {
+    margin: 0 0 0.65rem;
+    color: rgba(23, 22, 43, 0.68);
+    font-size: clamp(14px, 1.2vw, 17px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .panel-text {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(26px, 3.8vw, 52px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+  }
+
+  .link-button {
+    grid-column: span 12;
+    justify-self: stretch;
+    display: flex;
+    width: 100%;
+    min-height: 72px;
+    align-items: center;
     justify-content: center;
-    background: #faf6ef;
-    color: #2c2c2c;
-    font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
-    font-size: 24px;
+    margin: 0;
+    padding: 0 32px;
+    border-radius: 20px;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .link-button:hover {
+    background: #c6f254;
+  }
+
+  .link-button:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+
+    .hero,
+    .section,
+    .link-button {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .hero {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (max-width: 640px) {
+    h1 {
+      font-size: clamp(56px, 18vw, 120px);
+    }
+
+    .hero,
+    .section {
+      padding: 24px;
+    }
   }
 </style>
 </head>
 <body>
-공사 중
+<div class="wrap bento">
+  <header class="hero">
+    <p class="eyebrow">자기소개 · AI/AX 전략 기획</p>
+    <h1>이종석</h1>
+    <p class="lead">AI/AX 제품·서비스 전략과 기획·컨설팅</p>
+  </header>
+
+  <section class="section" aria-labelledby="experience">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="experience">주요 경험</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">경험 01</span>
+        <h3>AI 교육 및 강의</h3>
+      </article>
+      <article class="card">
+        <span class="tag">경험 02</span>
+        <h3>제로투원 비즈니스</h3>
+      </article>
+      <article class="card">
+        <span class="tag">경험 03</span>
+        <h3>AI Automation Agency</h3>
+      </article>
+      <article class="card">
+        <span class="tag">경험 04</span>
+        <h3>소상공인 AI 자동화</h3>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="delegation">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2 id="delegation">AI에게 맡기고 싶은 일</h2>
+    </div>
+    <div class="panel">
+      <p class="panel-label">자동화할 업무</p>
+      <p class="panel-text">비즈니스 전략 및 아이디어 기획 자동화</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="app">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2 id="app">만들고 싶은 앱</h2>
+    </div>
+    <div class="panel panel--warm">
+      <p class="panel-label">목표 서비스</p>
+      <p class="panel-text">분야별 비즈니스 전략 및 아이디어 기획 자동화</p>
+    </div>
+  </section>
+
+  <a class="link-button" href="https://link.bio/drone" target="_blank" rel="noopener noreferrer">My Link</a>
+</div>
+<body>
+<div class="wrap bento">
+  <header class="hero">
+    <p class="eyebrow">자기소개 · AI/AX 전략 기획</p>
+    <h1>이종석</h1>
+    <p class="lead">AI/AX 제품·서비스 전략과 기획·컨설팅</p>
+  </header>
+
+  <section class="section" aria-labelledby="experience">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="experience">주요 경험</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">경험 01</span>
+        <h3>AI 교육 및 강의</h3>
+      </article>
+      <article class="card">
+        <span class="tag">경험 02</span>
+        <h3>제로투원 비즈니스</h3>
+      </article>
+      <article class="card">
+        <span class="tag">경험 03</span>
+        <h3>AI Automation Agency</h3>
+      </article>
+      <article class="card">
+        <span class="tag">경험 04</span>
+        <h3>소상공인 AI 자동화</h3>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="delegation">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2 id="delegation">AI에게 맡기고 싶은 일</h2>
+    </div>
+    <div class="panel">
+      <p class="panel-label">자동화할 업무</p>
+      <p class="panel-text">비즈니스 전략 및 아이디어 기획 자동화</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="app">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2 id="app">만들고 싶은 앱</h2>
+    </div>
+    <div class="panel panel--warm">
+      <p class="panel-label">목표 서비스</p>
+      <p class="panel-text">분야별 비즈니스 전략 및 아이디어 기획 자동화</p>
+    </div>
+  </section>
+
+  <a class="link-button" href="https://link.bio/drone" target="_blank" rel="noopener noreferrer">My Link</a>
+</div>
 </body>
 </html>
+GitHub 저장소
